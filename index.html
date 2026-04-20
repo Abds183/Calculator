@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculator</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+
+        <style>
+            body{
+                background-color: rgba(24, 2, 59, 0.904);
+                display: flex;
+                justify-content: center;
+                height: 100vh;
+                align-items: center;
+                font-family: Roboto, Arial;
+                margin: 0px;
+                
+            }
+
+
+            .Calc{
+                
+                
+                background-color: rgba(24, 2, 59, 0.904);
+                align-items: center;
+                padding: 30px;
+               
+                border-radius: 25px;
+                box-shadow: 0px 0px 100px rgba(89, 0, 255, 0.836);
+                }
+            
+            .NAME-CALC{
+                color: rgba(59, 32, 110, 0.836);
+                font-family: Roboto, Arial;
+                font-size: 30px;
+                padding: 0px;
+                margin-bottom: 12px;
+
+            }
+            .Solve-Screen{
+                color: white;
+                display: flex;
+                margin-bottom: 30px;   
+                justify-content: flex-end;
+                font-size: 2rem;
+                background-color: rgba(52, 25, 102, 0.637);
+                width: 100%;
+                padding: 40px 20px;
+                box-sizing: border-box;
+                border-radius: 10px;
+                
+            }
+
+            .Numpad{
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr 1fr;
+                gap:20px;   
+        
+            }    
+
+            .Number0{
+                grid-column: span 2;
+            }
+            .Numbers{
+                width: 100%;
+                padding: 20px;
+                background-color: rgba(59, 32, 110, 0.507);
+                border-radius: 16px;
+                border-style: solid;
+                color: white;
+                border: none;
+                font-size: 20px;
+                box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.30);
+            }
+
+            .NumbersAC{
+                width: 100%;
+                padding: 20px;
+                background-color: rgba(255, 0, 0, 0.568);
+                border-radius: 10px;
+                border-style: solid;
+                color: white;
+                border:none;
+                font-size: 20px;
+                box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.30);
+            }
+
+            .NumbersOR{
+                width: 100%;
+                padding: 20px;
+                background-color: rgba(255, 136, 0, 0.74);
+                border-radius: 10px;
+                border-style: solid;
+                color: white;
+                border:none;
+                font-size: 20px;
+                box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.30);
+            }
+
+            .NumbersGR{
+                width: 100%;
+                padding: 20px;
+                background-color: rgba(0, 255, 0, 0.521);
+                border-radius: 10px;
+                border-style: solid;
+                color: white;
+                border:none;
+                font-size: 20px;
+                box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.30);
+            }
+            
+            .Special{
+                width: 100%;
+                height: 100%;
+                background-color: rgba(59, 32, 110, 0.507);
+                border-radius: 10px;
+                border-style: solid;
+                color: white;
+                border:none;
+                padding: 20px;
+                font-size: 20px;
+                box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.30);
+            }
+
+            .NumbersGR:hover{
+                cursor: pointer;
+                transition: background-color 0.1s;
+                background-color: rgba(0, 255, 0, 0.671)
+                
+            }
+
+            .NumbersOR:hover{
+                cursor: pointer;
+                transition: background-color 0.1s;
+                background-color: rgba(255, 136, 0, 0.856);
+            }
+            .Special:hover{
+                cursor: pointer;
+                transition: background-color 0.1s;
+                 background-color: rgba(63, 0, 163, 0.507);
+            }
+
+
+            .NumbersAC:hover{
+                cursor: pointer;
+                transition: background-color 0.1s;
+                background-color: rgba(255, 0, 0, 0.767);
+                
+            }
+            
+            .NumbersGR:active{
+                cursor: pointer;
+                background-color: rgba(0, 255, 0, 0.74)
+                
+            }
+
+            .NumbersOR:active{
+                cursor: pointer;
+                background-color: rgba(255, 136, 0, 0.959);
+            }
+            .Special:active{
+                cursor: pointer;
+                 background-color: rgba(63, 0, 163, 0.507);
+            }
+
+
+            .NumbersAC:active{
+                cursor: pointer;
+                background-color: rgba(255, 0, 0, 0.856);
+                
+            }
+
+            .Numbers:hover{
+                cursor: pointer;
+                transition: background-color 0.1s;
+                background-color: rgba(63, 0, 163, 0.507);
+            }
+            .Numbers:active{
+                background-color: rgba(24, 2, 59, 0.61);
+            }
+        </style>
+
+    </head>
+
+    <body>
+        <div class = "Calc">
+            <div Class = "NAME-CALC">CALCULATOR</div>
+            <div id="display" class = "Solve-Screen">0</div>
+            <div class = "Numpad">
+                <div class = "Number"><button class = "NumbersAC" onclick="clearDisplay()">AC</button></div>
+                <div class = "Number"><button class = "NumbersAC" onclick="deleteLast()">DEL</button></div>
+                <div class = "Number"><button class = "NumbersAC" onclick="percentage()">%</button></div>
+                <div class = "Number"><button class = "NumbersOR" onclick="appendOperator('/')">&#247;</button></div>
+                <div class = "Number"><button class = "Numbers" onclick="appendNumber('7')">7</button></div>
+                <div class = "Number"><button class = "Numbers" onclick="appendNumber('8')">8</button></div>
+                <div class = "Number"><button class = "Numbers" onclick="appendNumber('9')">9</button></div>
+                <div class = "Number"><button class = "NumbersOR" onclick="appendOperator('*')">x</button></div>
+                <div class = "Number"><button class = "Numbers" onclick="appendNumber('4')">4</button></div>
+                <div class = "Number"><button class = "Numbers" onclick="appendNumber('5')">5</button></div>
+                <div class = "Number"><button class = "Numbers" onclick="appendNumber('6')">6</button></div>
+                <div class = "Number"><button class = "NumbersOR" onclick="appendOperator('-')">-</button></div>
+                <div class = "Number"><button class = "Numbers" onclick="appendNumber('1')">1</button></div>
+                <div class = "Number"><button class = "Numbers" onclick="appendNumber('2')">2</button></div>
+                <div class = "Number"><button class = "Numbers" onclick="appendNumber('3')">3</button></div>
+                <div class = "Number"><button class = "NumbersOR" onclick="appendOperator('+')">+</button></div>
+                <div class = "Number0"><button class = "Special" onclick="appendNumber('0')">0</button></div>
+                <div class = "Number"><button class = "Numbers"  onclick="appendDot()">.</button></div>
+                <div class = "Number"><button class = "NumbersGR" onclick="calculate()">=</button></div>
+
+            </div>
+        </div>
+
+        <script>   
+    const display = document.getElementById('display');
+
+    
+    function appendNumber(input) {
+        
+        if (display.innerText === "0") {
+            display.innerText = input;
+        } else {
+            display.innerText += input;
+        }
+    }
+    
+    function clearDisplay() {
+        display.innerText = "0";
+    }
+
+    
+    function calculate() {
+        try {
+            
+            let expression = display.innerText.replace(/x/g, '*').replace(/÷/g, '/');
+            display.innerText = eval(expression);
+        } catch (error) {
+            display.innerText = "Error";
+        }
+    }
+    function deleteLast() {
+    if (display.innerText.length > 1) {
+        display.innerText = display.innerText.slice(0, -1);
+    } else {
+        display.innerText = "0";
+    }
+    }
+    function percentage() {
+        display.innerText = eval(display.innerText) / 100;
+    }
+
+    function appendDot() {
+    const currentDisplay = display.innerText;
+    
+    const parts = currentDisplay.split(/[\+\-\*\/]/);
+    const lastNumber = parts[parts.length - 1];
+
+    if (!lastNumber.includes('.')) {
+        display.innerText += '.';
+    }
+}
+function appendOperator(op) {
+    const lastChar = display.innerText.slice(-1);
+    const operators = ['+', '-', '*', '/', '%'];
+
+    if (display.innerText === "0") return;
+ 
+    if (operators.includes(lastChar)) {
+        display.innerText = display.innerText.slice(0, -1) + op;
+    } else {
+        
+        display.innerText += op;
+    }
+}
+
+
+document.addEventListener('keydown', (event) => {
+    const key = event.key;
+
+    // Numbers
+    if (!isNaN(key)) appendNumber(key);
+
+    // Operators
+    if (['+', '-', '*', '/'].includes(key)) appendOperator(key);
+    if (key === '%') percentage();
+
+    // Special Keys
+    if (key === 'Enter' || key === '=') calculate();
+    if (key === 'Backspace') deleteLast();
+    if (key === 'Escape') clearDisplay();
+    if (key === '.') appendDot();
+});
+</script>
+    </body>
+
+
+</html>
